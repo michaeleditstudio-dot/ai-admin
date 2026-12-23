@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор втрат | AI Admin Studio</title>
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="index.html" class="logo">AI ADMIN <span>// STUDIO</span></a>
+      <nav>
+        <a href="index.html">Головна</a>
+        <a href="calc.html" class="active">Калькулятор</a>
+        <a href="pricing.html">Тарифи</a>
+      <a href="https://t.me/MichaelR1992" target="_blank" style="color:#38bdf8;border:1px solid rgba(56,189,248,.4);padding:7px 14px;border-radius:8px;">✈️ Написати в TG</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Калькулятор втраченого прибутку</h1>
+      <p class="lead">Перевірте, скільки грошей ви недоотримуєте щомісяця через повільні відповіді ввечері та у вихідні.</p>
+
+      <div class="card" style="max-width:680px;">
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-weight:600;">
+            <span>Середній чек одного клієнта:</span>
+            <span id="v-c">2 500 грн</span>
+          </div>
+          <input type="range" id="r-c" min="500" max="15000" step="250" value="2500" style="width:100%; accent-color:#38bdf8;" oninput="calc()">
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-weight:600;">
+            <span>Звернень у неробочий час на тиждень:</span>
+            <span id="v-l">8 звернень</span>
+          </div>
+          <input type="range" id="r-l" min="2" max="40" step="1" value="8" style="width:100%; accent-color:#38bdf8;" oninput="calc()">
+        </div>
+
+        <div style="background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); border-radius:12px; padding:18px; text-align:center;">
+          <div>Орієнтовні втрати через повільну реакцію (50% вечірніх заявок):</div>
+          <div id="loss" style="font-size:2rem; font-weight:800; color:#10b981; margin:6px 0;">40 000 грн / міс</div>
+          <p style="color:#94a3b8; font-size:.9rem;">ШІ-адміністратор окупається вже з 2–3 збережених клієнтів.</p>
+        </div>
+      </div>
+
+      <div class="btns" style="margin-top:24px;">
+        <a href="pricing.html" class="btn btn-main">Перейти до тарифів →</a>
+        <a href="index.html" class="btn btn-alt">← На головну</a>
+      </div>
+    </main>
+
+    <footer>AI Admin Studio • ШІ-асистенти для бізнесу • Львів / Україна</footer>
+  </div>
+
+  <script>
+    function calc() {
+      const c = Number(document.getElementById("r-c").value);
+      const l = Number(document.getElementById("r-l").value);
+      document.getElementById("v-c").textContent = c.toLocaleString("uk-UA") + " грн";
+      document.getElementById("v-l").textContent = l + " звернень";
+      document.getElementById("loss").textContent = Math.round(l * 4 * 0.5 * c).toLocaleString("uk-UA") + " грн / міс";
+    }
+  </script>
+
+<script>
+document.querySelectorAll('input[type="range"]').forEach(r => {
+  const upd = () => {
+    const pct = ((r.value - r.min) / (r.max - r.min)) * 100;
+    r.style.background = `linear-gradient(90deg, #00f2fe ${pct}%, #1a2442 ${pct}%)`;
+  };
+  r.addEventListener('input', upd);
+  upd();
+});
+</script>
+
+
+<style>
+  input[type="range"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 100% !important;
+    height: 10px !important;
+    border-radius: 999px !important;
+    background: #131c36 !important;
+    border: 1px solid #24345c !important;
+    outline: none !important;
+    margin: 14px 0 24px !important;
+    cursor: pointer !important;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #00f2fe 55%, #0072ff 100%) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 15px #00f2fe, 0 0 30px rgba(0, 242, 254, 0.7) !important;
+    cursor: grab !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.18) !important;
+    box-shadow: 0 0 20px #00f2fe, 0 0 40px rgba(0, 242, 254, 0.95) !important;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #00f2fe 55%, #0072ff 100%) !important;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 0 15px #00f2fe, 0 0 30px rgba(0, 242, 254, 0.7) !important;
+    cursor: grab !important;
+  }
+</style>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('input[type="range"]').forEach(r => {
+      const paint = () => {
+        const pct = ((r.value - r.min) / (r.max - r.min)) * 100;
+        r.style.setProperty("background", `linear-gradient(90deg, #00f2fe 0%, #4facfe ${pct}%, #131c36 ${pct}%, #131c36 100%)`, "important");
+      };
+      r.addEventListener("input", paint);
+      paint();
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
