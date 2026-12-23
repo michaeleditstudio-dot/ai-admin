@@ -116,6 +116,27 @@
     </section>
 
   </div>
-<script>function sendLead(el){let p=prompt('Введіть назву клініки та телефон (Viber/TG) для старту тесту за $0:');if(!p)return;fetch('https://telegram.org',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'921491845',text:'🔥 ЗАЯВКА З САЙТУ:\n'+p})});alert('✅ Заявку прийнято! Керівник звʼяжеться з вами найближчим часом.');}</script></body>
+<script>function sendLead(el){let p=prompt('Введіть назву клініки та телефон (Viber/TG) для старту тесту за $0:');if(!p)return;fetch('https://telegram.org',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:'921491845',text:'🔥 ЗАЯВКА З САЙТУ:\n'+p})});alert('✅ Заявку прийнято! Керівник звʼяжеться з вами найближчим часом.');}</script><script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('a, button').forEach(function(el) {
+    const txt = (el.textContent || '').trim();
+    if (txt.includes('Запустити 7 днів') || txt.includes('Обговорити пілотний')) {
+      el.removeAttribute('target');
+      if (el.tagName === 'A') el.setAttribute('href', '#lead-form');
+      el.onclick = function(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const form = document.querySelector('form, #lead-form, #contact, .modal');
+        if (form) {
+          form.style.display = 'block';
+          form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return false;
+      };
+    }
+  });
+});
+</script>
+</body>
 </html>
 
